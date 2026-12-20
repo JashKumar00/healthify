@@ -1,16 +1,19 @@
-# React + Vite
+# Healthify
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Express application for tracking medication routines and involving caregivers in diabetes care.
 
-Currently, two official plugins are available:
+## Follow a medication log
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. [App.jsx](src/App.jsx) sets up authentication, caregiver and medication state around the application routes.
+2. [MedicationContext.jsx](src/context/MedicationContext.jsx) manages the medication data used by the interface.
+3. [The Express server](backend/server.js) handles medication records, dose logs and consistency data. Look for `POST /api/medications/log` and `GET /api/consistency-map`.
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install Node.js and npm. From the repository root, run `npm ci`. Create a local `.env` using [.env.example](.env.example) as a guide. Set `MONGODB_URI` to a development database and generate a private `JWT_SECRET`. Keep credentials out of Git.
 
-## Expanding the ESLint configuration
+Run `npm start` in one terminal and `npm run dev` in another. Open the Vite URL and visit `/diabetes`. The [development client](src/config.js) expects the API on port 3000.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Use fictional records for testing. Run `npm run build` to generate the production frontend.
+
+See also the [Healthyfy repository](https://github.com/JashKumar00/Healthyfy) featured on my profile.
